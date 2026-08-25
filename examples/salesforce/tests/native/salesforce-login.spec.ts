@@ -1,6 +1,6 @@
 import { SalesforceLoginPage } from '../../pages/native/SalesforceLoginPage';
 import { SalesforceHomePage } from '../../pages/native/SalesforceHomePage';
-import { TestHelper } from '../../utils/TestHelper';
+import { TestHelper } from '../../../../src/utils/TestHelper';
 
 // ─────────────────────────────────────────────
 //  Native iOS App Tests - Salesforce Login

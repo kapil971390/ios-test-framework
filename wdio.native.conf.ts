@@ -33,7 +33,9 @@ export const config: any = {
   path: '/',
   
   specs: ['./src/tests/native/**/*.spec.ts'],
-  exclude: [],
+  // example-*.spec.ts files are zero-config demos with their own dedicated
+  // wdio config (see wdio.native-settings.conf.ts / `npm run test:example`)
+  exclude: ['./src/tests/native/example-*.spec.ts'],
   
   maxInstances: 1, // iOS simulator/device = single instance
   capabilities: [capabilities],

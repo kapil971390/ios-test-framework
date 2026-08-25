@@ -22,6 +22,7 @@
   },
   "include": [
     "src/**/*.ts",
+    "examples/**/*.ts",
     "wdio.*.conf.ts"
   ],
   "exclude": [

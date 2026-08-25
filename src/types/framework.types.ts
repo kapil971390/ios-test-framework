@@ -23,7 +23,6 @@ export type Environment = 'dev' | 'qa' | 'staging' | 'prod';
 export interface MarketConfig {
   market: Market;
   baseUrl: string;
-  salesforceAppUrl?: string;   // deep-link / login URL for Salesforce app
   locale: string;
   timezone: string;
   currency: string;
@@ -41,7 +40,7 @@ export interface IOSDeviceConfig {
 
 export interface NativeAppCapabilities extends IOSDeviceConfig {
   app?: string;           // .ipa / .app path or BrowserStack URL
-  bundleId?: string;      // com.salesforce.chatter etc.
+  bundleId?: string;      // e.g. com.yourcompany.yourapp
   automationName: 'XCUITest';
   noReset?: boolean;
   fullReset?: boolean;

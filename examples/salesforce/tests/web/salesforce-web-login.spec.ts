@@ -1,14 +1,15 @@
 import { WebLoginPage } from '../../pages/web/WebLoginPage';
-import { TestHelper } from '../../utils/TestHelper';
+import { TestHelper } from '../../../../src/utils/TestHelper';
 
 // ─────────────────────────────────────────────
 //  Desktop Web Tests - Chrome/Safari/Firefox
 //  Testing Salesforce web app in desktop browsers
 // ─────────────────────────────────────────────
 
+const SALESFORCE_LOGIN_URL = process.env.SALESFORCE_LOGIN_URL || 'https://login.salesforce.com';
+
 describe('Salesforce Desktop Web - Login Flow', () => {
   let loginPage: WebLoginPage;
-  const context = TestHelper.getTestContext();
 
   before(async () => {
     TestHelper.logStep('Initializing Salesforce Desktop Web test suite');
@@ -22,7 +23,7 @@ describe('Salesforce Desktop Web - Login Flow', () => {
   it('should load Salesforce login page in desktop browser', async () => {
     TestHelper.logStep('Loading Salesforce login page in desktop browser');
     
-    await loginPage.open(context.market.baseUrl);
+    await loginPage.open(SALESFORCE_LOGIN_URL);
     await loginPage.waitForPageReady();
     
     // Verify page loaded correctly
@@ -60,7 +61,7 @@ describe('Salesforce Desktop Web - Login Flow', () => {
     await TestHelper.waitFor(1000, 'adjusting to tablet view');
     
     // Navigate back to login page for testing
-    await browser.url(context.market.baseUrl);
+    await browser.url(SALESFORCE_LOGIN_URL);
     await loginPage.waitForLoginForm();
     
     // Test mobile size  

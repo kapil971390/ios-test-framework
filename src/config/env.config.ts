@@ -44,9 +44,9 @@ export const EnvConfig = {
   platformVersion: process.env.PLATFORM_VERSION || '26.3',
   udid:            process.env.DEVICE_UDID       || '',
 
-  /** Native app */
+  /** Native app under test (your .app/.ipa, or an installed app's bundle ID) */
   appPath:   process.env.APP_PATH   || '',
-  bundleId:  process.env.BUNDLE_ID  || 'com.salesforce.chatter',
+  bundleId:  process.env.BUNDLE_ID  || '',
 
   /** Desktop web */
   browserName: (process.env.BROWSER || 'chrome').toLowerCase(),
@@ -55,12 +55,13 @@ export const EnvConfig = {
 
 // ─────────────────────────────────────────────
 //  Credentials helper (per environment)
+//  Generic test-user credentials for whatever app you're testing.
 // ─────────────────────────────────────────────
 export function getCredentials(): UserCredentials {
-  const username = process.env.SF_USERNAME || '';
-  const password = process.env.SF_PASSWORD || '';
+  const username = process.env.APP_USERNAME || '';
+  const password = process.env.APP_PASSWORD || '';
   if (!username || !password) {
-    throw new Error('[EnvConfig] SF_USERNAME and SF_PASSWORD must be set in .env');
+    throw new Error('[EnvConfig] APP_USERNAME and APP_PASSWORD must be set in .env');
   }
   return { username, password };
 }

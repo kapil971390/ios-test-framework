@@ -2,45 +2,45 @@ import type { Market, MarketConfig } from '../types/framework.types';
 
 // ─────────────────────────────────────────────
 //  Market Configurations
-//  Add a new entry here to onboard a new market
+//  Locale/timezone/currency per region are generic and safe to keep
+//  as-is. `baseUrl` is YOUR app's URL for that region — override it
+//  via BASE_URL in .env, or edit the values below directly.
+//  Add a new entry here to onboard a new market.
 // ─────────────────────────────────────────────
+const DEFAULT_BASE_URL = process.env.BASE_URL || 'https://example.com';
+
 const MARKET_CONFIGS: Record<Market, MarketConfig> = {
   US: {
     market: 'US',
-    baseUrl: 'https://login.salesforce.com',
-    salesforceAppUrl: 'https://login.salesforce.com',
+    baseUrl: DEFAULT_BASE_URL,
     locale: 'en-US',
     timezone: 'America/New_York',
     currency: 'USD',
   },
   UK: {
     market: 'UK',
-    baseUrl: 'https://login.salesforce.com',
-    salesforceAppUrl: 'https://login.salesforce.com',
+    baseUrl: DEFAULT_BASE_URL,
     locale: 'en-GB',
     timezone: 'Europe/London',
     currency: 'GBP',
   },
   EU: {
     market: 'EU',
-    baseUrl: 'https://login.salesforce.com',
-    salesforceAppUrl: 'https://login.salesforce.com',
+    baseUrl: DEFAULT_BASE_URL,
     locale: 'de-DE',
     timezone: 'Europe/Berlin',
     currency: 'EUR',
   },
   AU: {
     market: 'AU',
-    baseUrl: 'https://login.salesforce.com',
-    salesforceAppUrl: 'https://login.salesforce.com',
+    baseUrl: DEFAULT_BASE_URL,
     locale: 'en-AU',
     timezone: 'Australia/Sydney',
     currency: 'AUD',
   },
   IN: {
     market: 'IN',
-    baseUrl: 'https://login.salesforce.com',
-    salesforceAppUrl: 'https://login.salesforce.com',
+    baseUrl: DEFAULT_BASE_URL,
     locale: 'en-IN',
     timezone: 'Asia/Kolkata',
     currency: 'INR',

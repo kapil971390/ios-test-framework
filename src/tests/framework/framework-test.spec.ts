@@ -1,6 +1,6 @@
 import { describe, it } from 'mocha';
-import { EnvConfig } from '@config/env.config';
-import { getMarketConfig } from '@config/market.config';
+import { EnvConfig } from '../../config/env.config';
+import { getMarketConfig } from '../../config/market.config';
 
 describe('iOS Test Framework Setup Validation', () => {
     

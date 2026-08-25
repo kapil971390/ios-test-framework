@@ -3,30 +3,53 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "npm run test:framework",
+    "test:example": "wdio run wdio.native-settings.conf.ts",
     "test:framework": "wdio run wdio.framework-test.conf.ts",
-    "test:ios-safari": "wdio run wdio.ios-safari.conf.ts",
-    "test:native-settings": "wdio run wdio.native-settings.conf.ts",
     "test:native": "EXEC_MODE=native wdio run wdio.native.conf.ts",
     "test:mobile-web": "EXEC_MODE=mobile-web wdio run wdio.mobile-web.conf.ts",
-    "test:google-mobile": "EXEC_MODE=mobile-web wdio run wdio.google-mobile.conf.ts",
     "test:web": "EXEC_MODE=web wdio run wdio.web.conf.ts",
     "test:all": "npm run test:native && npm run test:mobile-web && npm run test:web",
     "test:us": "MARKET=US npm run test:native",
     "test:uk": "MARKET=UK npm run test:native",
     "test:eu": "MARKET=EU npm run test:native",
+    "test:example:salesforce:native": "EXEC_MODE=native wdio run examples/salesforce/wdio.native.conf.ts",
+    "test:example:salesforce:mobile-web": "EXEC_MODE=mobile-web wdio run examples/salesforce/wdio.mobile-web.conf.ts",
+    "test:example:salesforce:web": "EXEC_MODE=web wdio run examples/salesforce/wdio.web.conf.ts",
     "allure:generate": "allure generate allure-results --clean -o allure-report",
     "allure:open": "allure open allure-report",
     "allure:serve": "allure serve allure-results",
     "build": "tsc",
+    "typecheck": "tsc --noEmit",
     "clean": "rm -rf dist allure-results allure-report",
-    "appium:start": "appium server --port 4723 --allow-cors",
-    "wdio": "wdio run ./wdio.conf.ts"
+    "appium:start": "appium server --port 4723 --allow-cors"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "keywords": [
+    "ios",
+    "ios-testing",
+    "appium",
+    "webdriverio",
+    "xcuitest",
+    "typescript",
+    "test-automation",
+    "mobile-testing",
+    "e2e-testing",
+    "page-object-model"
+  ],
+  "author": "kapil971390",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kapil971390/ios-test-framework.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kapil971390/ios-test-framework/issues"
+  },
+  "homepage": "https://github.com/kapil971390/ios-test-framework#readme",
+  "engines": {
+    "node": ">=18"
+  },
+  "description": "A reusable, batteries-included TypeScript test automation framework for iOS — native apps (Appium + XCUITest), mobile Safari, and desktop web — with a working example out of the box.",
   "devDependencies": {
     "@types/node": "^25.4.0",
     "@wdio/allure-reporter": "^9.24.0",

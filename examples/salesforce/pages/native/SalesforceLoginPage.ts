@@ -1,5 +1,5 @@
-import { BasePage } from '../BasePage';
-import type { UserCredentials } from '../../types/framework.types';
+import { BasePage } from '../../../../src/pages/BasePage';
+import type { UserCredentials } from '../../../../src/types/framework.types';
 
 // ─────────────────────────────────────────────
 //  Salesforce Native App - Login Page

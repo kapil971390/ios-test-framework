@@ -1,302 +1,216 @@
-# 🍎📱 iOS Mobile Automation Framework
+# 🍎 iOS Test Automation Framework
 
-**Complete scalable test automation framework** jo **Native iOS Apps**, **Mobile Web** aur **Desktop Web** - teeno ko handle karta hai!
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](package.json)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue)](tsconfig.json)
+[![WebdriverIO](https://img.shields.io/badge/WebdriverIO-9.x-e57200)](https://webdriver.io)
 
-## 🚀 Features
+A **reusable, batteries-included** TypeScript test automation framework for iOS. Point it at your own app, and it drives:
 
-✅ **Multi-Platform Support**
-- **Native iOS App** automation (Appium + XCUITest)  
-- **Mobile Web** automation (Safari on iOS)
-- **Desktop Web** automation (Chrome/Safari/Firefox)
+- 📱 **Native iOS apps** — Appium + XCUITest
+- 🌐 **Mobile Safari** — real device or simulator
+- 🖥️ **Desktop web** — Chrome / Safari / Firefox
 
-✅ **Multi-Market Ready**
-- US, UK, EU, AU, IN markets pre-configured
-- Easy to add new markets
-
-✅ **Framework Highlights**
-- TypeScript + WebDriverIO + Appium
-- Page Object Model design
-- Allure reporting
-- Parallel execution support
-- CI/CD ready
-
-✅ **Salesforce App Focus**
-- Pre-built Salesforce login flows
-- Ready for expansion to other apps
+It ships with a **working example that runs immediately after `npm install`** — no app, credentials, or account required — so you can confirm your setup works before wiring in your own app.
 
 ---
 
-## 🛠️ Setup
+## Why this framework
+
+Most Appium starters give you one config and leave the rest to you. This one gives you:
+
+- A single **Page Object Model** base class (`BasePage`) that works across all three modes (native / mobile-web / web)
+- Environment-driven config (`.env`) — no hardcoded devices, URLs, or credentials
+- Allure reporting, auto screenshots on failure, and retry/backoff helpers out of the box
+- A clean separation between the **framework core** (`src/`) and **app-specific tests** (your specs, plus a full [Salesforce reference example](examples/salesforce))
+
+---
+
+## Quick Start
 
 ### Prerequisites
 
 ```bash
-# Install Node.js (v16+)
-brew install node
-
-# Install Appium globally
+brew install node                     # Node.js 18+
 npm install -g appium
-
-# Install iOS driver
 appium driver install xcuitest
-
-# Install Xcode (from App Store)
-# Install iOS Simulator
+# Install Xcode from the App Store, then open it once to install the iOS Simulator
 ```
 
-### Project Setup
+### Setup
 
 ```bash
-# Clone and setup
-cd /path/to/your/project
+git clone https://github.com/kapil971390/ios-test-framework.git
+cd ios-test-framework
 npm install
 
-# Copy environment template
-cp .env.template .env
-
-# Update .env with your values
-nano .env
+cp .env.template .env    # defaults work out of the box for the example below
 ```
 
-### iOS Simulator Setup
+### Run the zero-config example
+
+In one terminal, start Appium:
 
 ```bash
-# List available simulators
-xcrun simctl list devices
-
-# Boot a simulator
-xcrun simctl boot "iPhone 15"
-
-# Install Salesforce app (if testing native)
-# Download .app file and install via Xcode or command line
+npm run appium:start
 ```
+
+In another, run the built-in example — it drives the iOS Settings app, so there's nothing else to install:
+
+```bash
+npm run test:example
+```
+
+If that passes, Appium + your simulator + the framework are all wired up correctly. Now point it at your own app.
 
 ---
 
-## 🧪 Usage
+## Add Your Own iOS App
 
-### Run Tests by Mode
+### 1. Configure your app
 
-```bash
-# Native iOS App tests
-npm run test:native
-
-# Mobile Web (Safari) tests  
-npm run test:mobile-web
-
-# Desktop Web tests
-npm run test:web
-
-# All test modes
-npm run test:all
-```
-
-### Run Tests by Market
+Edit `.env`:
 
 ```bash
-# US Market
-npm run test:us
-
-# UK Market  
-npm run test:uk
-
-# EU Market
-npm run test:eu
+EXEC_MODE=native
+BUNDLE_ID=com.yourcompany.yourapp   # or APP_PATH=/path/to/YourApp.app
+DEVICE_NAME=iPhone 15
+PLATFORM_VERSION=17.0
 ```
 
-### Environment Variables
+### 2. Write a page object
 
-```bash
-# Change execution mode
-EXEC_MODE=mobile-web npm run test:mobile-web
-
-# Change market
-MARKET=UK npm run test:native
-
-# Change browser
-BROWSER=safari npm run test:web
-
-# Run headless
-HEADLESS=true npm run test:web
-```
-
----
-
-## 📁 Project Structure
-
-```
-├── src/
-│   ├── config/           # Environment & market configurations
-│   ├── pages/           # Page Object Models
-│   │   ├── native/      # Native iOS app pages
-│   │   ├── mobile-web/  # Mobile web pages
-│   │   └── web/         # Desktop web pages
-│   ├── tests/           # Test specifications
-│   ├── utils/           # Helper functions
-│   ├── types/           # TypeScript types
-│   └── data/            # Test data per market
-├── wdio.*.conf.ts       # WebDriverIO configurations
-└── allure-results/      # Test reports
-```
-
----
-
-## 🎯 Adding New Features
-
-### Add New Market
-
-1. **Update market config:**
 ```typescript
-// src/config/market.config.ts
-const MARKET_CONFIGS = {
-  // ...existing markets
-  CA: {
-    market: 'CA',
-    baseUrl: 'https://ca.salesforce.com',
-    locale: 'en-CA', 
-    timezone: 'America/Toronto',
-    currency: 'CAD',
-  },
-};
-```
+// src/pages/native/MyLoginPage.ts
+import { BasePage } from '../BasePage';
+import type { UserCredentials } from '../../types/framework.types';
 
-2. **Add market test data:**
-```typescript
-// src/data/{markets}/ca-market-data.ts
-export const CAMarketData = {
-  testUsers: { /* ... */ },
-  urls: { /* ... */ },
-  // ...
-};
-```
+export class MyLoginPage extends BasePage {
+  private get usernameField() { return $('~username_field'); }
+  private get passwordField() { return $('~password_field'); }
+  private get loginButton()   { return $('~login_button'); }
 
-### Add New App/Page
-
-1. **Create page objects:**
-```typescript
-// src/pages/native/NewAppPage.ts
-export class NewAppPage extends BasePage {
-  // selectors & actions
-}
-```
-
-2. **Add test specs:**
-```typescript
-// src/tests/native/new-app.spec.ts
-describe('New App Tests', () => {
-  // test cases
-});
-```
-
-### Add New Test Mode
-
-1. **Create new config:**
-```typescript
-// wdio.new-mode.conf.ts
-export const config = {
-  // configuration for new mode
-};
-```
-
-2. **Add npm script:**
-```json
-{
-  "scripts": {
-    "test:new-mode": "EXEC_MODE=new-mode wdio run wdio.new-mode.conf.ts"
+  async login(credentials: UserCredentials): Promise<void> {
+    await this.usernameField.setValue(credentials.username);
+    await this.passwordField.setValue(credentials.password);
+    await this.loginButton.click();
   }
 }
 ```
 
----
+### 3. Write a test
 
-## 📊 Reporting
+```typescript
+// src/tests/native/my-login.spec.ts
+import { MyLoginPage } from '../../pages/native/MyLoginPage';
+import { TestHelper } from '../../utils/TestHelper';
 
-### Allure Reports
+describe('My App - Login', () => {
+  it('should log in with valid credentials', async () => {
+    const loginPage = new MyLoginPage();
+    await loginPage.login(TestHelper.getCredentials());
+    // assertions...
+  });
+});
+```
+
+### 4. Run it
 
 ```bash
-# Generate report
-npm run allure:generate
-
-# Open report
-npm run allure:open
-
-# Serve report (live)
-npm run allure:serve
+npm run test:native
 ```
 
-### Screenshots
+Same pattern applies for `src/tests/mobile-web/` (`npm run test:mobile-web`) and `src/tests/web/` (`npm run test:web`) — same `BasePage`, same Page Object Model, different capabilities under the hood.
 
-- Auto-captured on test failures
-- Stored in `allure-results/` folder
-- Attached to Allure reports
+Want a fuller reference before writing your own? See the complete working example in [`examples/salesforce/`](examples/salesforce) — native login, mobile Safari, and desktop web, all three modes for one real app.
 
 ---
 
-## 🔧 Configuration
+## Project Structure
 
-### Key Environment Variables
-
-| Variable | Description | Values |
-|----------|-------------|---------|
-| `EXEC_MODE` | Test execution mode | `native`, `mobile-web`, `web` |
-| `MARKET` | Target market | `US`, `UK`, `EU`, `AU`, `IN` |
-| `DEVICE_NAME` | iOS device/simulator | `iPhone 15`, `iPhone 15 Pro` |
-| `BUNDLE_ID` | iOS app bundle ID | `com.salesforce.chatter` |
-| `SF_USERNAME` | Salesforce username | `user@company.com` |
-| `SF_PASSWORD` | Salesforce password | `SecurePassword123!` |
-
-### WebDriverIO Configurations
-
-- **`wdio.native.conf.ts`** - Native iOS app (Appium + XCUITest)
-- **`wdio.mobile-web.conf.ts`** - Safari on iOS device/simulator  
-- **`wdio.web.conf.ts`** - Desktop browsers (Chrome/Safari/Firefox)
-
----
-
-## 🚀 CI/CD Integration
-
-### GitHub Actions Example
-
-```yaml
-name: iOS Tests
-on: [push, pull_request]
-
-jobs:
-  test:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
-        with:
-          node-version: '18'
-      
-      - run: npm install
-      - run: npm run test:web  # Start with web tests
-      
-      # Add iOS simulator tests
-      - run: |
-          xcrun simctl boot "iPhone 15"
-          npm run test:mobile-web
+```
+├── src/
+│   ├── config/              # Environment & market configuration
+│   ├── pages/                # Framework's BasePage + your page objects
+│   │   ├── native/
+│   │   ├── mobile-web/
+│   │   └── web/
+│   ├── tests/                 # Your test specs (+ zero-config examples)
+│   ├── utils/                # TestHelper: retries, waits, credentials
+│   └── types/                # Shared TypeScript types
+├── examples/
+│   └── salesforce/            # Full reference implementation (all 3 modes)
+├── wdio.*.conf.ts             # One WebdriverIO config per execution mode
+├── .env.template              # Copy to .env and fill in your values
+└── allure-results/            # Generated test reports
 ```
 
 ---
 
-## 🤝 Contributing
+## Configuration Reference
 
-1. **Follow the pattern:** Use existing page objects as templates
-2. **Add tests:** Every new feature should have corresponding tests  
-3. **Update docs:** Keep this README updated
-4. **Multi-market:** Consider market differences when adding features
+All config is environment-driven — see [`.env.template`](.env.template) for the full list. Key variables:
+
+| Variable           | Description                          | Example                        |
+|---------------------|---------------------------------------|---------------------------------|
+| `EXEC_MODE`         | Which mode to run                     | `native` \| `mobile-web` \| `web` |
+| `DEVICE_NAME`       | Simulator/device name                 | `iPhone 15`                     |
+| `PLATFORM_VERSION`  | iOS version                           | `17.0`                          |
+| `BUNDLE_ID`         | Your app's bundle identifier          | `com.yourcompany.yourapp`       |
+| `APP_PATH`          | Path to `.app` / `.ipa` (optional)    | `./builds/MyApp.app`            |
+| `BASE_URL`          | Web app URL (web / mobile-web modes)  | `https://app.example.com`       |
+| `APP_USERNAME` / `APP_PASSWORD` | Test user credentials     | —                                |
+| `MARKET`            | Region/locale variant                 | `US` \| `UK` \| `EU` \| `AU` \| `IN` |
 
 ---
 
-## 📞 Support
+## Reporting
 
-Agar koi issue aaye ya questions hon:
+```bash
+npm run allure:generate   # generate the HTML report
+npm run allure:open       # open it
+npm run allure:serve      # generate + serve in one step
+```
 
-1. Check existing test examples in `/src/tests/`
-2. Review page object implementations  
-3. Verify environment configuration
-4. Check Appium server logs
+Screenshots are captured automatically on failure and attached to the Allure report.
 
-**Happy Testing! 🎉**
+---
+
+## Available Scripts
+
+| Script | What it does |
+|---|---|
+| `npm run test:example` | Zero-config native demo (iOS Settings app) |
+| `npm run test:native` | Run your native app tests |
+| `npm run test:mobile-web` | Run your mobile Safari tests |
+| `npm run test:web` | Run your desktop web tests |
+| `npm run test:all` | Run all three modes |
+| `npm run test:example:salesforce:native` \| `:mobile-web` \| `:web` | Full reference example |
+| `npm run typecheck` | TypeScript type-check without emitting |
+| `npm run build` | Compile to `dist/` |
+
+---
+
+## CI/CD
+
+A ready-to-use GitHub Actions workflow ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) type-checks and builds the project on every push and PR using a `macos-latest` runner. Extend it with your own simulator boot + `npm run test:*` steps once your app is wired in.
+
+---
+
+## Contributing
+
+Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines. In short:
+
+1. Use the existing `BasePage` pattern for new page objects
+2. Keep the framework core (`src/`) app-agnostic — app-specific examples belong in `examples/`
+3. Run `npm run typecheck` before opening a PR
+
+If this project is useful to you, consider ⭐ **starring the repo** — it helps others find it.
+
+---
+
+## License
+
+MIT © [kapil971390](https://github.com/kapil971390) — see [LICENSE](LICENSE).
+
+You're free to use, modify, and distribute this framework (including commercially), as long as the original copyright notice is kept. Don't strip the license and pass it off as your own.

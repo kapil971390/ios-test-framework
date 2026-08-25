@@ -1,24 +1,26 @@
 import type { Options } from '@wdio/types';
+import { EnvConfig } from './src/config/env.config';
 
 // ─────────────────────────────────────────────
-//  WebDriverIO Configuration - Native iOS Settings App
-//  Demonstrates native iOS app automation
+//  WebDriverIO Configuration - Zero-Config Native Example
+//  Drives the built-in iOS Settings app — works on any simulator,
+//  no app install or credentials required. See `npm run test:example`.
 // ─────────────────────────────────────────────
 
 export const config: any = {
   runner: 'local',
-  port: 4723,
-  hostname: '127.0.0.1',
+  port: EnvConfig.appiumPort,
+  hostname: EnvConfig.appiumHost,
   path: '/',
-  
-  specs: ['./src/tests/native/ios-settings-demo.spec.ts'],
+
+  specs: ['./src/tests/native/example-ios-settings.spec.ts'],
   exclude: [],
-  
+
   maxInstances: 1,
   capabilities: [{
     platformName: 'iOS',
-    'appium:deviceName': 'iPhone 17 Pro',
-    'appium:platformVersion': '26.3',
+    'appium:deviceName': EnvConfig.deviceName,
+    'appium:platformVersion': EnvConfig.platformVersion,
     'appium:automationName': 'XCUITest',
     
     // Settings app bundle ID (built-in iOS app)
@@ -65,8 +67,11 @@ export const config: any = {
   // ── Hooks ────────────────────────────────────
   
   before: async () => {
+    const expectWebdriverio = await import('expect-webdriverio');
+    (global as any).expect = expectWebdriverio.default;
+
     console.log(`📱 [Native iOS] Starting Settings app automation`);
-    console.log(`🍎 Device: iPhone 17 Pro (iOS 26.3)`);
+    console.log(`🍎 Device: ${EnvConfig.deviceName} (iOS ${EnvConfig.platformVersion})`);
     console.log(`⚙️  App: iOS Settings (Native App)`);
   },
   

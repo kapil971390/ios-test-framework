@@ -34,17 +34,17 @@ echo "Open Simulator app:"
 echo "   open -a Simulator"
 echo ""
 
-# Step 6: Install Salesforce app (optional)
-echo "Install Salesforce app in simulator:"
-echo "   # Download Salesforce app .app file"
-echo "   # Drag & drop into simulator"
-echo "   # OR use: xcrun simctl install booted /path/to/Salesforce.app"
+# Step 6: Install your app (optional, for native mode)
+echo "Install your app in the simulator:"
+echo "   # Drag & drop your .app file onto the simulator window"
+echo "   # OR use: xcrun simctl install booted /path/to/YourApp.app"
 echo ""
 
-# Step 7: Start our tests
-echo " Run iOS Mobile Tests:"
-echo "   npm run test:native      # Native iOS app"
+# Step 7: Start testing
+echo " Run tests:"
+echo "   npm run test:example     # zero-config demo (no app needed)"
+echo "   npm run test:native      # your native iOS app"
 echo "   npm run test:mobile-web  # Safari on iOS"
 echo ""
 
-echo Ready for iOS testing!"
+echo "Ready for iOS testing!"

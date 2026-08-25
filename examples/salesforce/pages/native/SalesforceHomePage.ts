@@ -1,4 +1,4 @@
-import { BasePage } from '../BasePage';
+import { BasePage } from '../../../../src/pages/BasePage';
 
 // ─────────────────────────────────────────────
 //  Salesforce Native App - Home Page
