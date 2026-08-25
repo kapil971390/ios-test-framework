@@ -1,0 +1,10 @@
+{
+  "name": "demo-login",
+  "displayName": "Demo Login (the-internet.herokuapp.com, zero-config)",
+  "web": {
+    "baseUrl": "https://the-internet.herokuapp.com"
+  },
+  "mobileWeb": {
+    "baseUrl": "https://the-internet.herokuapp.com"
+  }
+}

@@ -1,12 +1,13 @@
 import { MobileWebLoginPage } from '../../pages/mobile-web/MobileWebLoginPage';
 import { TestHelper } from '../../../../src/utils/TestHelper';
+import { getAppConfig } from '../../../../src/config/app-registry';
 
 // ─────────────────────────────────────────────
 //  Mobile Web Tests - Safari on iOS
 //  Testing Salesforce web app in Safari browser
 // ─────────────────────────────────────────────
 
-const SALESFORCE_LOGIN_URL = process.env.SALESFORCE_LOGIN_URL || 'https://login.salesforce.com';
+const SALESFORCE_LOGIN_URL = getAppConfig('salesforce').mobileWeb?.baseUrl || 'https://login.salesforce.com';
 
 describe('Salesforce Mobile Web - Login Flow', () => {
   let loginPage: MobileWebLoginPage;
@@ -36,7 +37,7 @@ describe('Salesforce Mobile Web - Login Flow', () => {
   it('should login successfully in mobile browser', async () => {
     TestHelper.logStep('Testing login in mobile Safari browser');
     
-    const credentials = TestHelper.getCredentials();
+    const credentials = TestHelper.getCredentials('salesforce');
     
     await loginPage.login(credentials);
     

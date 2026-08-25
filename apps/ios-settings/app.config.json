@@ -1,0 +1,7 @@
+{
+  "name": "ios-settings",
+  "displayName": "iOS Settings (built-in, zero-config)",
+  "native": {
+    "bundleId": "com.apple.Preferences"
+  }
+}

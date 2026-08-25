@@ -1,6 +1,7 @@
 import * as dotenv from 'dotenv';
 import type { Environment, ExecutionMode, UserCredentials } from '../types/framework.types';
 import { getMarketConfig } from './market.config';
+import { getAppConfig } from './app-registry';
 
 dotenv.config();
 
@@ -22,12 +23,21 @@ if (!VALID_ENVS.includes(RAW_ENV)) {
   throw new Error(`[EnvConfig] Invalid TEST_ENV="${RAW_ENV}". Valid: ${VALID_ENVS.join(', ')}`);
 }
 
+// Which app (from the apps/ registry) to drive this run.
+// Defaults to one of the built-in zero-config apps so a fresh clone
+// works with no setup — see apps/ios-settings and apps/demo-login.
+const DEFAULT_APP_NAME = RAW_MODE === 'native' ? 'ios-settings' : 'demo-login';
+const RAW_APP_NAME = process.env.APP_NAME || DEFAULT_APP_NAME;
+
 // ─────────────────────────────────────────────
 //  Exported Config
 // ─────────────────────────────────────────────
 export const EnvConfig = {
   /** Current execution mode */
   mode: RAW_MODE,
+
+  /** Which app (apps/<name>) to drive this run */
+  appName: RAW_APP_NAME,
 
   /** Current market config */
   market: getMarketConfig(RAW_MARKET),
@@ -40,13 +50,9 @@ export const EnvConfig = {
   appiumPort: parseInt(process.env.APPIUM_PORT || '4723', 10),
 
   /** iOS device */
-  deviceName:      process.env.DEVICE_NAME      || 'iPhone 17',
-  platformVersion: process.env.PLATFORM_VERSION || '26.3',
+  deviceName:      process.env.DEVICE_NAME      || 'iPhone 15',
+  platformVersion: process.env.PLATFORM_VERSION || '17.0',
   udid:            process.env.DEVICE_UDID       || '',
-
-  /** Native app under test (your .app/.ipa, or an installed app's bundle ID) */
-  appPath:   process.env.APP_PATH   || '',
-  bundleId:  process.env.BUNDLE_ID  || '',
 
   /** Desktop web */
   browserName: (process.env.BROWSER || 'chrome').toLowerCase(),
@@ -54,14 +60,20 @@ export const EnvConfig = {
 } as const;
 
 // ─────────────────────────────────────────────
-//  Credentials helper (per environment)
-//  Generic test-user credentials for whatever app you're testing.
+//  Credentials helper
+//  Reads the username/password env vars declared in the current
+//  app's apps/<name>/app.config.json (falls back to APP_USERNAME /
+//  APP_PASSWORD if the app doesn't declare its own).
 // ─────────────────────────────────────────────
-export function getCredentials(): UserCredentials {
-  const username = process.env.APP_USERNAME || '';
-  const password = process.env.APP_PASSWORD || '';
+export function getCredentials(appName: string = EnvConfig.appName): UserCredentials {
+  const app = getAppConfig(appName);
+  const usernameVar = app.credentials?.usernameEnvVar || 'APP_USERNAME';
+  const passwordVar = app.credentials?.passwordEnvVar || 'APP_PASSWORD';
+
+  const username = process.env[usernameVar] || '';
+  const password = process.env[passwordVar] || '';
   if (!username || !password) {
-    throw new Error('[EnvConfig] APP_USERNAME and APP_PASSWORD must be set in .env');
+    throw new Error(`[EnvConfig] Set ${usernameVar} and ${passwordVar} in .env for app "${appName}"`);
   }
   return { username, password };
 }

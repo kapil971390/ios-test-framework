@@ -19,13 +19,46 @@ export type Environment = 'dev' | 'qa' | 'staging' | 'prod';
 
 // ─────────────────────────────────────────────
 //  Market Configuration
+//  Locale/timezone/currency only — the URL/app under test is owned
+//  by the app registry (see AppConfig below), not by market.
 // ─────────────────────────────────────────────
 export interface MarketConfig {
   market: Market;
-  baseUrl: string;
   locale: string;
   timezone: string;
   currency: string;
+}
+
+// ─────────────────────────────────────────────
+//  App Registry
+//  One entry per onboarded app under `apps/<name>/app.config.json`.
+//  This is what lets the same framework core drive any number of
+//  different iOS apps without touching src/.
+// ─────────────────────────────────────────────
+export interface AppCredentialsConfig {
+  /** Name of the .env variable holding the test username, e.g. "MYAPP_USERNAME" */
+  usernameEnvVar: string;
+  /** Name of the .env variable holding the test password, e.g. "MYAPP_PASSWORD" */
+  passwordEnvVar: string;
+}
+
+export interface AppConfig {
+  /** Folder-safe slug, matches the apps/<name> directory */
+  name: string;
+  displayName?: string;
+  native?: {
+    /** Bundle ID of an already-installed app (e.g. com.yourcompany.yourapp) */
+    bundleId?: string;
+    /** Path to a .app/.ipa to install before testing (optional) */
+    appPath?: string;
+  };
+  web?: {
+    baseUrl: string;
+  };
+  mobileWeb?: {
+    baseUrl: string;
+  };
+  credentials?: AppCredentialsConfig;
 }
 
 // ─────────────────────────────────────────────

@@ -1,10 +1,15 @@
 import type { Options } from '@wdio/types';
 import { EnvConfig } from './src/config/env.config';
+import { getAppConfig } from './src/config/app-registry';
 
 // ─────────────────────────────────────────────
 //  WebDriverIO Configuration - Desktop Web
-//  Chrome/Safari/Firefox browser automation
+//  Drives whichever app is selected via APP_NAME (apps/<name>/app.config.json).
+//  Defaults to the zero-config "demo-login" app.
 // ─────────────────────────────────────────────
+
+const app = getAppConfig(EnvConfig.appName);
+const baseUrl = process.env.BASE_URL || app.web?.baseUrl || '';
 
 const capabilities = {
   browserName: EnvConfig.browserName,
@@ -16,7 +21,7 @@ const capabilities = {
 export const config: any = {
   runner: 'local',
 
-  specs: ['./src/tests/web/**/*.spec.ts'],
+  specs: [`./apps/${EnvConfig.appName}/tests/web/**/*.spec.ts`],
   exclude: [],
 
   maxInstances: 3, // Desktop can run multiple instances
@@ -24,7 +29,7 @@ export const config: any = {
 
   logLevel: 'info',
   bail: 0,
-  baseUrl: EnvConfig.market.baseUrl,
+  baseUrl,
   waitforTimeout: 20000,
   connectionRetryTimeout: 120000,
   connectionRetryCount: 3,
@@ -61,8 +66,8 @@ export const config: any = {
 
     console.log(`🖥️ [Desktop Web] Starting desktop browser test session`);
     console.log(`🌐 Browser: ${EnvConfig.browserName} (headless: ${EnvConfig.headless})`);
-    console.log(`🌐 Base URL: ${EnvConfig.market.baseUrl}`);
-    console.log(`🌍 Market: ${EnvConfig.market.market} (${EnvConfig.market.locale})`);
+    console.log(`📦 App: ${app.displayName || app.name}`);
+    console.log(`🌐 Base URL: ${baseUrl}`);
   },
 
   beforeTest: async (test: any, context: any) => {

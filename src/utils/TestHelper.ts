@@ -20,10 +20,10 @@ export class TestHelper {
   }
 
   /**
-   * Get credentials for current environment
+   * Get credentials for the current app (or a specific one by name)
    */
-  static getCredentials() {
-    return getCredentials();
+  static getCredentials(appName?: string) {
+    return getCredentials(appName);
   }
 
   /**

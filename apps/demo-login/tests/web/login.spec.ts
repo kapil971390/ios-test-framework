@@ -10,7 +10,7 @@ import { describe, it } from 'mocha';
 describe('Desktop Web Example - Login Form', () => {
 
   it('should log in successfully with valid credentials', async () => {
-    await browser.url('https://the-internet.herokuapp.com/login');
+    await browser.url('/login'); // resolved against apps/demo-login/app.config.json's baseUrl
 
     await $('#username').setValue('tomsmith');
     await $('#password').setValue('SuperSecretPassword!');
@@ -22,7 +22,7 @@ describe('Desktop Web Example - Login Form', () => {
   });
 
   it('should show an error with invalid credentials', async () => {
-    await browser.url('https://the-internet.herokuapp.com/login');
+    await browser.url('/login'); // resolved against apps/demo-login/app.config.json's baseUrl
 
     await $('#username').setValue('invalid-user');
     await $('#password').setValue('wrong-password');

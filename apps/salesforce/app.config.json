@@ -1,0 +1,17 @@
+{
+  "name": "salesforce",
+  "displayName": "Salesforce Mobile (reference example)",
+  "native": {
+    "bundleId": "com.salesforce.chatter"
+  },
+  "web": {
+    "baseUrl": "https://login.salesforce.com"
+  },
+  "mobileWeb": {
+    "baseUrl": "https://login.salesforce.com"
+  },
+  "credentials": {
+    "usernameEnvVar": "SALESFORCE_USERNAME",
+    "passwordEnvVar": "SALESFORCE_PASSWORD"
+  }
+}

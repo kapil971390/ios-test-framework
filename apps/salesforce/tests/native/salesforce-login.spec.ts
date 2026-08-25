@@ -33,7 +33,7 @@ describe('Salesforce Native App - Login Flow', () => {
   it('should login with valid credentials', async () => {
     TestHelper.logStep('Attempting login with valid credentials');
     
-    const credentials = TestHelper.getCredentials();
+    const credentials = TestHelper.getCredentials('salesforce');
     
     await loginPage.login(credentials);
     await homePage.waitForHomePage();

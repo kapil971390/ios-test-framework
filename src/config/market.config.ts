@@ -2,49 +2,17 @@ import type { Market, MarketConfig } from '../types/framework.types';
 
 // ─────────────────────────────────────────────
 //  Market Configurations
-//  Locale/timezone/currency per region are generic and safe to keep
-//  as-is. `baseUrl` is YOUR app's URL for that region — override it
-//  via BASE_URL in .env, or edit the values below directly.
+//  Locale/timezone/currency per region. The URL/app under test is
+//  owned by the app registry (apps/<name>/app.config.json), not by
+//  market — this is purely for locale-aware assertions.
 //  Add a new entry here to onboard a new market.
 // ─────────────────────────────────────────────
-const DEFAULT_BASE_URL = process.env.BASE_URL || 'https://example.com';
-
 const MARKET_CONFIGS: Record<Market, MarketConfig> = {
-  US: {
-    market: 'US',
-    baseUrl: DEFAULT_BASE_URL,
-    locale: 'en-US',
-    timezone: 'America/New_York',
-    currency: 'USD',
-  },
-  UK: {
-    market: 'UK',
-    baseUrl: DEFAULT_BASE_URL,
-    locale: 'en-GB',
-    timezone: 'Europe/London',
-    currency: 'GBP',
-  },
-  EU: {
-    market: 'EU',
-    baseUrl: DEFAULT_BASE_URL,
-    locale: 'de-DE',
-    timezone: 'Europe/Berlin',
-    currency: 'EUR',
-  },
-  AU: {
-    market: 'AU',
-    baseUrl: DEFAULT_BASE_URL,
-    locale: 'en-AU',
-    timezone: 'Australia/Sydney',
-    currency: 'AUD',
-  },
-  IN: {
-    market: 'IN',
-    baseUrl: DEFAULT_BASE_URL,
-    locale: 'en-IN',
-    timezone: 'Asia/Kolkata',
-    currency: 'INR',
-  },
+  US: { market: 'US', locale: 'en-US', timezone: 'America/New_York', currency: 'USD' },
+  UK: { market: 'UK', locale: 'en-GB', timezone: 'Europe/London',    currency: 'GBP' },
+  EU: { market: 'EU', locale: 'de-DE', timezone: 'Europe/Berlin',    currency: 'EUR' },
+  AU: { market: 'AU', locale: 'en-AU', timezone: 'Australia/Sydney', currency: 'AUD' },
+  IN: { market: 'IN', locale: 'en-IN', timezone: 'Asia/Kolkata',     currency: 'INR' },
 };
 
 /**

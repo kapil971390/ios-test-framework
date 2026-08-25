@@ -1,12 +1,13 @@
 import { WebLoginPage } from '../../pages/web/WebLoginPage';
 import { TestHelper } from '../../../../src/utils/TestHelper';
+import { getAppConfig } from '../../../../src/config/app-registry';
 
 // ─────────────────────────────────────────────
 //  Desktop Web Tests - Chrome/Safari/Firefox
 //  Testing Salesforce web app in desktop browsers
 // ─────────────────────────────────────────────
 
-const SALESFORCE_LOGIN_URL = process.env.SALESFORCE_LOGIN_URL || 'https://login.salesforce.com';
+const SALESFORCE_LOGIN_URL = getAppConfig('salesforce').web?.baseUrl || 'https://login.salesforce.com';
 
 describe('Salesforce Desktop Web - Login Flow', () => {
   let loginPage: WebLoginPage;
@@ -39,7 +40,7 @@ describe('Salesforce Desktop Web - Login Flow', () => {
   it('should login with valid credentials', async () => {
     TestHelper.logStep('Testing desktop web login with valid credentials');
     
-    const credentials = TestHelper.getCredentials();
+    const credentials = TestHelper.getCredentials('salesforce');
     
     await loginPage.login(credentials, true); // Enable Remember Me
     

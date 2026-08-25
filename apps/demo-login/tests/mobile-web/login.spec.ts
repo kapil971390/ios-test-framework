@@ -10,7 +10,7 @@ import { describe, it } from 'mocha';
 describe('Mobile Web Example - Login Form (Safari)', () => {
 
   it('should log in successfully with valid credentials', async () => {
-    await browser.url('https://the-internet.herokuapp.com/login');
+    await browser.url('/login'); // resolved against apps/demo-login/app.config.json's baseUrl
 
     await $('#username').setValue('tomsmith');
     await $('#password').setValue('SuperSecretPassword!');
